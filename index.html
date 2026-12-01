@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@vietcongchuas — Kho app premium và mẹo vặt</title>
+    <title>@vietcongchuas — Kho Thủ Thuật Công Nghệ & Mẹo Hay Hàng Ngày</title>
     <meta name="description" content="Tổng hợp thủ thuật công nghệ, tối ưu Windows, mẹo iOS, cấu hình DNS và bí kíp đời sống được chia sẻ bởi @vietcongchuas.">
     
     <!-- Google Fonts: Inter & JetBrains Mono -->
@@ -148,9 +148,8 @@
                 </div>
             </a>
 
-            <!-- Right Actions: Hướng dẫn thêm bài + Dark/Light Mode Toggle -->
+            <!-- Right Actions: Dark/Light Mode Toggle -->
             <div class="flex items-center gap-2 sm:gap-3">
-                <!-- Nút chuyển đổi giao diện Sáng / Tối -->
                 <button id="theme-toggle" aria-label="Chuyển đổi giao diện Sáng/Tối" class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200/80 dark:bg-slate-800/80 dark:hover:bg-slate-700/80 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/80 transition-all active:scale-95">
                     <i id="theme-icon-sun" class="ph-bold ph-sun text-amber-500 text-lg hidden"></i>
                     <i id="theme-icon-moon" class="ph-bold ph-moon-stars text-indigo-400 text-lg"></i>
@@ -182,11 +181,11 @@
                         </div>
                         
                         <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.15]">
-                            Kho lưu trữ <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-500 via-purple-500 to-cyan-500">app premium</span> & mẹo công nghệ miễn phí.
+                            Góc lưu trữ <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-500 via-purple-500 to-cyan-500">thủ thuật thực chiến</span> & mẹo công nghệ tinh gọn.
                         </h1>
                         
                         <p class="text-slate-600 dark:text-slate-300 text-sm sm:text-base max-w-2xl leading-relaxed">
-                            Chào mừng bạn đến với kho app premium được soạn bởi <strong class="font-semibold text-slate-900 dark:text-white">@vietcongchuas</strong>. Nơi lưu giữ những thủ thuật, cấu hình DNS, mẹo iOS và những giải pháp nhỏ giúp cuộc sống số mỗi ngày trở nên nhẹ nhàng hơn.
+                            Chào mừng bạn đến với sổ tay kỹ thuật cá nhân của <strong class="font-semibold text-slate-900 dark:text-white">@vietcongchuas</strong>. Nơi lưu giữ những dòng lệnh tối ưu hệ thống, cấu hình mạng mượt mà, mẹo iOS và những giải pháp nhỏ giúp cuộc sống số mỗi ngày trở nên nhẹ nhàng hơn.
                         </p>
                     </div>
 
@@ -243,7 +242,7 @@
                     <input 
                         type="text" 
                         id="search-input" 
-                        placeholder="Tìm thủ thuật Shadowrocket, DNS, Locket Gold..." 
+                        placeholder="Tìm thủ thuật Shadowrocket, DNS, Shopee 0đ..." 
                         class="w-full pl-10 pr-10 py-3 rounded-2xl bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border border-slate-200/90 dark:border-slate-800 text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/50 focus:border-indigo-500 transition-all shadow-sm"
                     >
                     <button id="clear-search" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-1">
@@ -356,6 +355,16 @@
     </div>
 
     <!-- ===================================================================== -->
+    <!-- LIGHTBOX PHÓNG TO HÌNH ẢNH KHI BẤM VÀO ẢNH                            -->
+    <!-- ===================================================================== -->
+    <div id="image-lightbox" class="modal-backdrop fixed inset-0 z-[60] flex items-center justify-center p-4 bg-black/85 backdrop-blur-md" onclick="closeImageLightbox()">
+        <button type="button" onclick="closeImageLightbox()" class="absolute top-4 right-4 p-2.5 rounded-full bg-white/15 hover:bg-white/25 text-white transition-colors" aria-label="Đóng ảnh">
+            <i class="ph-bold ph-x text-xl"></i>
+        </button>
+        <img id="lightbox-img" src="" alt="Hình ảnh hướng dẫn phóng to" class="max-w-full max-h-[90vh] rounded-2xl shadow-2xl object-contain" onclick="event.stopPropagation()">
+    </div>
+
+    <!-- ===================================================================== -->
     <!-- TOAST NOTIFICATION (THÔNG BÁO NỔI MƯỢT MÀ)                            -->
     <!-- ===================================================================== -->
     <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
@@ -403,6 +412,24 @@
                         <li>Kiểm tra lại kết nối mạng và mở Locket để duy trì trạng thái.</li>
                     </ol>
                 `
+            },
+            {
+                id: 3,
+                title: "Mua hàng Shopee 0đ",
+                category: "Mẹo hay",
+                summary: "thủ thuật săn deal và áp mã mua hàng Shopee giá 0đ cực đơn giản",
+                date: "Hôm nay",
+                readTime: "2 phút đọc",
+                imageUrl: "./shopee-0d.png", // Đường dẫn tương đối tới file ảnh trên GitHub repo của bạn
+                imageGuideNote: "Bấm vào hình ảnh để phóng to xem chi tiết các bước thao tác săn đơn Shopee 0đ.",
+                content: `
+                    <p>Thủ thuật <strong>Mua hàng Shopee 0đ</strong> được tổng hợp và chia sẻ bởi <strong class="font-mono text-indigo-500">@vietcongchuas</strong>.</p>
+                    <ol class="list-decimal pl-5 space-y-1.5">
+                        <li>Nhấn nút <strong>Xem hình ảnh</strong> bên dưới để xem hướng dẫn trực quan từng bước.</li>
+                        <li>Áp dụng đúng khung giờ và mã giảm giá theo hình minh họa.</li>
+                        <li>Kiểm tra lại tổng thanh toán <strong>0đ</strong> trước khi nhấn đặt hàng.</li>
+                    </ol>
+                `
             }
         ];
 
@@ -423,7 +450,7 @@
             }
         }
 
-        // Cấu hình màu sắc cho từng danh mục (chỉ 2 phân loại + Tất cả)
+        // Cấu hình màu sắc cho từng danh mục
         const CATEGORY_STYLES = {
             "Tất cả": {
                 badge: "bg-indigo-500/15 text-indigo-600 dark:text-indigo-300 border border-indigo-500/25",
@@ -436,6 +463,10 @@
             "DNS": {
                 badge: "bg-cyan-500/15 text-cyan-600 dark:text-cyan-300 border border-cyan-500/25",
                 dot: "bg-cyan-500"
+            },
+            "Mẹo hay": {
+                badge: "bg-amber-500/15 text-amber-600 dark:text-amber-300 border border-amber-500/25",
+                dot: "bg-amber-500"
             }
         };
 
@@ -487,17 +518,48 @@
         }
 
         /**
-         * Render khu vực video hướng dẫn bên trong Modal chi tiết
+         * Render khu vực video hoặc hình ảnh hướng dẫn bên trong Modal chi tiết
          */
-        function renderVideoSectionHTML(tip) {
-            const hasVideo = Boolean(tip && tip.videoUrl && tip.videoUrl.trim());
-            const noteText = tip && tip.videoGuideNote
+        function renderMediaSectionHTML(tip) {
+            if (!tip) return "";
+
+            // 1. Nếu thẻ dùng hình ảnh từ GitHub repo
+            if (tip.imageUrl && tip.imageUrl.trim()) {
+                const cleanImgUrl = tip.imageUrl.trim();
+                const noteText = tip.imageGuideNote || "Hình ảnh hướng dẫn chi tiết được chia sẻ bởi @vietcongchuas.";
+                return `
+                    <div id="modal-media-section" class="p-4 rounded-2xl bg-slate-50/90 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700/70 space-y-3">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-slate-900 dark:text-white">
+                                <i class="ph-fill ph-image text-amber-500 text-base"></i>
+                                <span>Hình ảnh hướng dẫn</span>
+                            </span>
+                            <a href="${escapeHTML(cleanImgUrl)}" target="_blank" rel="noopener noreferrer" class="text-xs font-mono text-indigo-600 dark:text-indigo-400 hover:underline">
+                                Mở ảnh gốc
+                            </a>
+                        </div>
+                        <div class="relative w-full rounded-2xl overflow-hidden bg-slate-950/5 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 shadow-inner group cursor-zoom-in" onclick="openImageLightbox('${escapeHTML(cleanImgUrl)}')">
+                            <img 
+                                src="${escapeHTML(cleanImgUrl)}" 
+                                alt="${escapeHTML(tip.title)}" 
+                                loading="lazy"
+                                class="w-full max-h-[420px] object-contain mx-auto transition-transform duration-300 group-hover:scale-[1.01]"
+                            >
+                        </div>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">${escapeHTML(noteText)}</p>
+                    </div>
+                `;
+            }
+
+            // 2. Nếu thẻ dùng video từ GitHub repo
+            const hasVideo = Boolean(tip.videoUrl && tip.videoUrl.trim());
+            const noteText = tip.videoGuideNote
                 ? tip.videoGuideNote
                 : "Video hướng dẫn cài đặt đang được @vietcongchuas chuẩn bị và sẽ cập nhật sớm.";
 
             if (hasVideo) {
                 return `
-                    <div class="p-4 rounded-2xl bg-slate-50/90 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700/70 space-y-3">
+                    <div id="modal-media-section" class="p-4 rounded-2xl bg-slate-50/90 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700/70 space-y-3">
                         <div class="flex items-center justify-between gap-2">
                             <span class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-slate-900 dark:text-white">
                                 <i class="ph-fill ph-video-camera text-rose-500 text-base"></i>
@@ -514,7 +576,7 @@
             }
 
             return `
-                <div class="p-4 rounded-2xl bg-rose-500/5 dark:bg-rose-500/10 border border-rose-500/20 space-y-2">
+                <div id="modal-media-section" class="p-4 rounded-2xl bg-rose-500/5 dark:bg-rose-500/10 border border-rose-500/20 space-y-2">
                     <div class="flex items-center gap-2 text-xs sm:text-sm font-bold text-rose-600 dark:text-rose-400">
                         <i class="ph-fill ph-play-circle text-lg"></i>
                         <span>Video hướng dẫn cài đặt</span>
@@ -533,7 +595,7 @@
             const container = document.getElementById("category-filters");
             if (!container) return;
 
-            const categories = ["Tất cả", "Shadowrocket", "DNS"];
+            const categories = ["Tất cả", "Shadowrocket", "DNS", "Mẹo hay"];
             container.innerHTML = categories.map((cat) => {
                 const isActive = activeCategory === cat;
                 const styleObj = CATEGORY_STYLES[cat] || CATEGORY_STYLES["Tất cả"];
@@ -619,7 +681,7 @@
             grid.innerHTML = filtered.map((tip, index) => {
                 const catStyle = CATEGORY_STYLES[tip.category] || CATEGORY_STYLES["Tất cả"];
 
-                // Khu vực nút hành động chính
+                // Khu vực nút hành động chính ngoài thẻ
                 let actionButtonsHTML = "";
                 if (tip.moduleUrl) {
                     actionButtonsHTML = `
@@ -633,7 +695,7 @@
                             </button>
                             <button 
                                 type="button"
-                                onclick="openTipModal(${tip.id})"
+                                onclick="openTipModal(${tip.id}, true)"
                                 class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-600 dark:text-rose-400 border border-rose-500/25 text-xs font-semibold transition-all active:scale-95">
                                 <i class="ph-fill ph-play-circle text-base"></i>
                                 <span>Video hướng dẫn</span>
@@ -660,10 +722,22 @@
                             </button>
                             <button 
                                 type="button"
-                                onclick="openTipModal(${tip.id})"
+                                onclick="openTipModal(${tip.id}, true)"
                                 class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-600 dark:text-rose-400 border border-rose-500/25 text-xs font-semibold transition-all active:scale-95">
                                 <i class="ph-fill ph-play-circle text-base"></i>
                                 <span>Video hướng dẫn</span>
+                            </button>
+                        </div>
+                    `;
+                } else if (tip.imageUrl) {
+                    actionButtonsHTML = `
+                        <div class="flex flex-wrap items-center gap-2">
+                            <button 
+                                type="button"
+                                onclick="openTipModal(${tip.id}, true)"
+                                class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-white text-xs sm:text-sm font-semibold shadow-md shadow-amber-500/25 transition-all active:scale-95">
+                                <i class="ph-bold ph-image text-base"></i>
+                                <span>Xem hình ảnh</span>
                             </button>
                         </div>
                     `;
@@ -679,7 +753,7 @@
                             </button>
                             <button 
                                 type="button"
-                                onclick="openTipModal(${tip.id})"
+                                onclick="openTipModal(${tip.id}, true)"
                                 class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-600 dark:text-rose-400 border border-rose-500/25 text-xs font-semibold transition-all active:scale-95">
                                 <i class="ph-fill ph-play-circle text-base"></i>
                                 <span>Video hướng dẫn</span>
@@ -767,9 +841,9 @@
         }
 
         /**
-         * Mở Modal xem chi tiết thủ thuật và video hướng dẫn
+         * Mở Modal xem chi tiết thủ thuật, video hoặc hình ảnh hướng dẫn
          */
-        function openTipModal(tipId) {
+        function openTipModal(tipId, scrollToMedia = false) {
             try {
                 const tip = TIPS_DATA.find((item) => item.id === tipId);
                 const modal = document.getElementById("tip-modal");
@@ -792,10 +866,10 @@
                 if (dateEl) dateEl.textContent = tip.date || "Hôm nay";
 
                 if (contentEl) {
-                    contentEl.innerHTML = `${tip.content || ""}${renderVideoSectionHTML(tip)}`;
+                    contentEl.innerHTML = `${tip.content || ""}${renderMediaSectionHTML(tip)}`;
                 }
 
-                // Render khu vực nút cài đặt trong Modal
+                // Render khu vực nút hành động bên dưới Modal
                 if (linkBoxEl) {
                     if (tip.moduleUrl) {
                         linkBoxEl.innerHTML = `
@@ -829,6 +903,18 @@
                                 </button>
                             </div>
                         `;
+                    } else if (tip.imageUrl) {
+                        linkBoxEl.innerHTML = `
+                            <div class="flex flex-wrap items-center gap-2.5">
+                                <button 
+                                    type="button"
+                                    onclick="openImageLightbox('${escapeHTML(tip.imageUrl.trim())}')"
+                                    class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-white text-xs sm:text-sm font-semibold shadow-md shadow-amber-500/25 transition-all active:scale-95">
+                                    <i class="ph-bold ph-magnifying-glass-plus text-base"></i>
+                                    <span>Phóng to hình ảnh</span>
+                                </button>
+                            </div>
+                        `;
                     } else {
                         linkBoxEl.innerHTML = `
                             <button 
@@ -844,9 +930,37 @@
 
                 modal.classList.add("active");
                 document.body.style.overflow = "hidden";
+
+                // Cuộn mượt xuống thẳng phần hình ảnh/video nếu người dùng bấm trực tiếp nút "Xem hình ảnh" / "Video hướng dẫn"
+                if (scrollToMedia) {
+                    setTimeout(() => {
+                        const mediaEl = document.getElementById("modal-media-section");
+                        if (mediaEl) {
+                            mediaEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+                        }
+                    }, 120);
+                }
             } catch (err) {
                 showToast("Không thể mở chi tiết thủ thuật", "error");
             }
+        }
+
+        /**
+         * Mở & đóng Lightbox phóng to hình ảnh
+         */
+        function openImageLightbox(src) {
+            const lightbox = document.getElementById("image-lightbox");
+            const img = document.getElementById("lightbox-img");
+            if (!lightbox || !img || !src) return;
+            img.src = src;
+            lightbox.classList.add("active");
+        }
+
+        function closeImageLightbox() {
+            const lightbox = document.getElementById("image-lightbox");
+            const img = document.getElementById("lightbox-img");
+            if (lightbox) lightbox.classList.remove("active");
+            if (img) img.src = "";
         }
 
         /**
@@ -1030,10 +1144,15 @@
                     });
                 }
 
-                // Đóng modal bằng phím Escape
+                // Đóng lightbox hoặc modal bằng phím Escape
                 document.addEventListener("keydown", (e) => {
                     if (e.key === "Escape") {
-                        closeTipModal();
+                        const lightbox = document.getElementById("image-lightbox");
+                        if (lightbox && lightbox.classList.contains("active")) {
+                            closeImageLightbox();
+                        } else {
+                            closeTipModal();
+                        }
                     }
                 });
 
